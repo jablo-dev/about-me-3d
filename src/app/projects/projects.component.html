@@ -1,158 +1,67 @@
-<div class="projects-wrapper" id="projects-section">
-  <!-- Background grid -->
-  <div class="grid-overlay" aria-hidden="true"></div>
-
-  <!-- Section header -->
-  <div class="section-header">
-    <div class="header-line">
-      <span class="header-bracket">[</span>
-      <span class="mono">{{ 'projects.section_label' | translate }}</span>
-      <span class="header-bracket">]</span>
-    </div>
-    <p class="section-subtitle mono">
-      {{ 'projects.subtitle' | translate }}
-    </p>
-  </div>
-
-  <!-- Project Navigation -->
-  <div class="project-nav">
-    <div class="nav-controls">
-      <div class="nav-progress">
-        <div class="progress-label mono">
-          <span class="nav-bracket">&lt;</span>
-          <span>{{ currentIndex + 1 }}&nbsp;/&nbsp;{{ projects.length }}</span>
-          <span class="nav-bracket">&gt;</span>
-        </div>
-        <div class="progress-track">
-          @for (project of projects; track project.id; let i = $index) {
-            <button
-              class="progress-segment"
-              [class.active]="i === currentIndex"
-              [class.visited]="i < currentIndex"
-              (click)="showProject(i)"
-              [attr.aria-label]="('projects.' + project.id + '.title' | translate)"
-              [title]="('projects.' + project.id + '.title' | translate)"
-            ></button>
+@let project = selected();
+@let log = 'projects.' + project.id | translate;
+<section id="projects-section" aria-labelledby="logs-heading">
+  <header>
+    <span>[ {{ 'projects.section_label' | translate }} ]</span>
+    <h2 id="logs-heading">{{ 'projects.title' | translate }}</h2>
+  </header>
+  <div class="library">
+    <nav [attr.aria-label]="'projects.choose' | translate">
+      @for (item of projects; track item.id; let i = $index) {
+        <button (click)="selected.set(item)" [attr.aria-pressed]="project === item">
+          <span>0{{ i + 1 }}</span>{{ item.title | translate }}
+          @if (item.state.startsWith('ongoing')) {
+            <span class="activity">
+              <span class="tooltip">{{ 'projects.active' | translate }}</span>
+            </span>
           }
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Fixed navigation arrows -->
-  <button
-    class="card-nav-arrow card-nav-left"
-    [class.hidden]="currentIndex === 0 || !sectionVisible"
-    (click)="prevProject()"
-    aria-label="Previous project"
-  >
-    <span class="chevron-group">
-      <span class="chev chev-1"></span>
-      <span class="chev chev-2"></span>
-      <span class="chev chev-3"></span>
-    </span>
-  </button>
-  <button
-    class="card-nav-arrow card-nav-right"
-    [class.hidden]="currentIndex === projects.length - 1 || !sectionVisible"
-    (click)="nextProject()"
-    aria-label="Next project"
-  >
-    <span class="chevron-group">
-      <span class="chev chev-1"></span>
-      <span class="chev chev-2"></span>
-      <span class="chev chev-3"></span>
-    </span>
-  </button>
-
-  <!-- Project cards -->
-  <div class="projects-grid">
-    @for (project of projects; track project.id) {
-      @if (project.visible) {
-        <div class="project-card"
-             [class.materializing]="project.materializing">
-
-          <!-- Materialization particles -->
-          <div class="materialize-particles" aria-hidden="true">
-            @for (particle of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]; track particle) {
-              <div class="particle"></div>
-            }
-          </div>
-
-          <!-- Scan line effect -->
-          <div class="scan-line" aria-hidden="true"></div>
-
-          <!-- Card corners -->
-          <div class="card-corner corner-tl" aria-hidden="true"></div>
-          <div class="card-corner corner-tr" aria-hidden="true"></div>
-          <div class="card-corner corner-bl" aria-hidden="true"></div>
-          <div class="card-corner corner-br" aria-hidden="true"></div>
-
-          <!-- Card header -->
-          <div class="card-header">
-            <div class="card-title-area">
-              <h3 class="card-title">{{ 'projects.' + project.id + '.title' | translate }}</h3>
-              <div class="card-meta mono">
-                <span class="state-badge" [class]="'state-' + project.state">
-                  {{ stateKey(project.state) | translate }}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card content -->
-          <div class="card-content-wrapper">
-            <div class="card-content">
-              <p class="card-description">
-                {{ project.expDetailed | translate }}
-              </p>
-
-              <!-- Project link (if available) -->
-              @if (project.url) {
-                <div class="project-link-section">
-                  <a [href]="project.url" target="_blank" rel="noopener noreferrer" class="project-link mono">
-                    {{ 'projects.visit_project' | translate }}
-                  </a>
-                </div>
-              }
-
-              <!-- Tech highlights -->
-              <div class="tech-highlights">
-                <span class="highlight-label mono">{{ 'projects.tech_stack' | translate }}</span>
-                <div class="highlight-tags">
-                  @for (tech of project.techstack; track tech) {
-                    <span class="tech-tag">{{ tech }}</span>
-                  }
-                </div>
-              </div>
-
-              <!-- Details -->
-              <div class="card-details">
-                <span class="details-label mono">{{ 'projects.learnings' | translate }}</span>
-                <p>{{ project.keyLearning | translate }}</p>
-              </div>
-            </div>
-
-            <!-- Card footer accent -->
-            <div class="card-footer">
-              <div class="status-line">
-                <span class="status-indicator"></span>
-                <span class="mono status-text">{{ stateKey(project.state) | translate }}</span>
-              </div>
-              <div class="data-stream mono">
-                <span class="stream-label">DATA_STREAM:</span>
-                <span class="stream-bars">▊▊▊▊▊▊</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        </button>
       }
-    }
+    </nav>
+    <select #picker [attr.aria-label]="'projects.choose' | translate"
+            (change)="selected.set(projects[picker.selectedIndex])">
+      @for (item of projects; track item.id) {
+        <option [selected]="project === item">{{ item.title | translate }}{{ item.state.startsWith('ongoing') ? ' · ' + ('projects.active' | translate) : '' }}</option>
+      }
+    </select>
+    <article aria-live="polite">
+      <div class="heading">
+        <h3>{{ log.title }}</h3>
+        <span [class.live]="project.state.startsWith('ongoing')">{{ 'projects.state_' + project.state.replaceAll('-', '_') | translate }}</span>
+      </div>
+      <div class="tags">
+        @for (tech of project.techstack; track tech) {
+          <span>{{ tech }}</span>
+        }
+      </div>
+      @if (log.achievements; as achievements) {
+        <div class="summary">
+          {{ 'projects.unlocked' | translate }}
+          <b>{{ achievements.length }} / {{ achievements.length }}</b>
+        </div>
+        @for (award of achievements; track award.skill; let i = $index) {
+          <div class="award">
+            <div class="badge" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                @switch (i) {
+                  @case (0) { <path d="M10 9 3 16l7 7M22 9l7 7-7 7M19 5l-6 22"/> }
+                  @case (1) { <path d="m16 4 13 7-13 7-13-7zM3 16l13 7 13-7M3 21l13 7 13-7"/> }
+                  @default { <path d="M16 3 27 7v8q0 8-11 14Q5 23 5 15V7zM11 15l4 4 7-8"/> }
+                }
+              </svg>
+            </div>
+            <div>
+              <h4>{{ award.skill }}</h4>
+              <ul>
+                @for (point of award.points; track point) { <li>{{ point }}</li> }
+              </ul>
+            </div>
+          </div>
+        }
+      }
+      @if (project.url) {
+        <a [href]="project.url" target="_blank" rel="noopener noreferrer">{{ 'projects.visit_project' | translate }}</a>
+      }
+    </article>
   </div>
-</div>
-
-
-
-
-
-
+</section>

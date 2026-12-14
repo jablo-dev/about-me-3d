@@ -16,9 +16,11 @@ export class SpaceSceneService {
   private clock = new THREE.Clock();
   private readonly config = SCENE_CONFIG;
   private dragLastX = 0;
+  private dragDistance = 0;
   private collapsing = false;
   private collapseElapsed = 0;
   private prevElapsed = 0;
+  private canvasObserver?: ResizeObserver;
 
   constructor(
     private planetService: PlanetService,
@@ -31,7 +33,7 @@ export class SpaceSceneService {
 
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    this.renderer.setSize(w, h);
+    this.renderer.setSize(w, h, false);
     this.renderer.toneMapping = THREE.NoToneMapping;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -58,13 +60,14 @@ export class SpaceSceneService {
 
     this.setupLighting();
     this.setupSpaceGroup();
+    this.canvasObserver = new ResizeObserver(() => this.resize(canvas));
+    this.canvasObserver.observe(canvas);
   }
 
   private setupLighting(): void {
-    const sunLight = new THREE.PointLight(
+    const sunLight = new THREE.DirectionalLight(
       this.config.LIGHTING.SUN.COLOR,
-      this.config.LIGHTING.SUN.INTENSITY,
-      this.config.LIGHTING.SUN.DISTANCE
+      this.config.LIGHTING.SUN.INTENSITY
     );
     sunLight.position.set(
       this.config.LIGHTING.SUN.POSITION.x,
@@ -109,11 +112,22 @@ export class SpaceSceneService {
     const ndcY = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
     this.raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), this.camera);
-    const hits = this.raycaster.intersectObjects(this.moonService.getMoon().children, false);
-
-    if (hits.length > 0) {
-      this.moonService.boost(this.clock.getElapsedTime());
+    if (this.dragDistance > 5) return;
+    const moon = this.hitsMoon();
+    if (moon === 'spot') this.planetService.scan(this.planetService.moonIndex);
+    else if (moon === 'rock') this.moonService.boost();
+    else {
+      const index = this.planetService.pick(this.raycaster);
+      if (index >= 0) this.planetService.scan(index);
     }
+  }
+
+  private hitsMoon(): 'spot' | 'rock' | undefined {
+    const target = this.moonService.pick(this.raycaster);
+    if (!target) return undefined;
+    const planet = this.raycaster.intersectObject(this.planetService.getPlanet(), false)[0];
+    const distance = this.raycaster.ray.origin.distanceTo(this.moonService.getPosition());
+    return planet && planet.distance < distance ? undefined : target;
   }
 
   handleHover(event: MouseEvent, canvas: HTMLCanvasElement): void {
@@ -124,10 +138,9 @@ export class SpaceSceneService {
     const ndcY = -((event.clientY - rect.top) / rect.height) * 2 + 1;
     this.raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), this.camera);
 
-    const moonHits = this.raycaster.intersectObjects(this.moonService.getMoon().children, false);
-    const planetHits = this.raycaster.intersectObject(this.planetService.getPlanet(), true);
+    const planetHits = this.raycaster.intersectObject(this.planetService.getPlanet(), false);
 
-    if (moonHits.length > 0) canvas.style.cursor = 'pointer';
+    if (this.hitsMoon() || this.planetService.pick(this.raycaster) >= 0) canvas.style.cursor = 'pointer';
     else if (planetHits.length > 0) canvas.style.cursor = 'grab';
     else canvas.style.cursor = 'default';
   }
@@ -137,10 +150,12 @@ export class SpaceSceneService {
     const ndcX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
     const ndcY = -((event.clientY - rect.top) / rect.height) * 2 + 1;
     this.raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), this.camera);
-    const hits = this.raycaster.intersectObject(this.planetService.getPlanet(), true);
+    this.dragDistance = 0;
+    if (this.hitsMoon()) return;
+    const hits = this.raycaster.intersectObject(this.planetService.getPlanet(), false);
 
     if (hits.length > 0) {
-      this.planetService.startDrag(event.clientX);
+      this.planetService.startDrag();
       this.dragLastX = event.clientX;
       canvas.style.cursor = 'grabbing';
       event.preventDefault();
@@ -152,6 +167,7 @@ export class SpaceSceneService {
 
     const deltaX = event.clientX - this.dragLastX;
     this.dragLastX = event.clientX;
+    this.dragDistance += Math.abs(deltaX);
     this.planetService.drag(deltaX, canvas.clientWidth);
     canvas.style.cursor = 'grabbing';
   }
@@ -210,13 +226,16 @@ export class SpaceSceneService {
       return;
     }
 
-    this.planetService.animate(t);
-    this.moonService.animate(t, orbitCenter);
+    this.planetService.animate(dt);
+    this.moonService.animate(dt, orbitCenter);
 
     this.camera.position.x = Math.sin(t * 0.07) * 0.8;
     this.camera.position.y = 3 + Math.cos(t * 0.05) * 0.6;
-    this.camera.position.z = 22;
+    this.camera.position.z = Math.max(21, 21 / this.camera.aspect);
     this.camera.lookAt(orbitCenter);
+    const height = this.renderer.domElement.height / this.renderer.getPixelRatio();
+    this.planetService.updateSpots(this.camera, height);
+    this.moonService.updateSpot(this.camera, height, this.planetService.selected() === this.planetService.moonIndex);
 
     this.renderer.render(this.scene, this.camera);
   }
@@ -226,17 +245,13 @@ export class SpaceSceneService {
     const h = canvas.clientHeight;
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
-    this.renderer.setSize(w, h);
-  }
-
-  togglePlanetLabel(labelText: string, shouldBeVisible: boolean): void {
-    this.planetService.toggleLabel(labelText, shouldBeVisible, this.clock.getElapsedTime());
+    this.renderer.setSize(w, h, false);
   }
 
   dispose(): void {
+    this.canvasObserver?.disconnect();
     this.planetService.dispose();
     this.moonService.dispose();
     this.renderer?.dispose();
   }
 }
-

@@ -1,7 +1,7 @@
 
 /* ── Destroy the universe button ────────────────────────────────── */
 .destroy-btn {
-  position: fixed;
+  position: absolute;
   bottom: calc(1.2rem + 60px);
   right: calc(1.2rem + 40px);
   z-index: 50;
@@ -455,7 +455,7 @@ canvas {
   background: linear-gradient(135deg,
     #ffffff 0%,
     var(--cyan) 45%,
-    var(--violet) 100%
+    #bc9aff 100%
   );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -475,13 +475,13 @@ canvas {
 }
 
 .title-slash {
-  color: var(--violet);
-  text-shadow: 0 0 8px var(--violet);
+  color: #bc9aff;
+  text-shadow: 0 0 8px #bc9aff;
 }
 
 .title-text {
-  color: rgba(180, 220, 255, 0.75);
-  letter-spacing: 0.06em;
+  color: #c2def7;
+  letter-spacing: 0.025em;
 }
 
 /* ── Tagline ────────────────────────────────────────────────────── */
@@ -489,7 +489,7 @@ canvas {
   font-family: 'Inter', sans-serif;
   font-size: 0.95rem;
   font-weight: 300;
-  color: rgba(160, 200, 240, 0.6);
+  color: #a9c5e0;
   line-height: 1.7;
   margin: 0 0 2rem;
   opacity: 0;
@@ -509,13 +509,6 @@ canvas {
   animation: fadeSlideUp 0.5s ease forwards 1.1s;
 }
 
-.stack-label {
-  display: block;
-  font-size: 0.7rem;
-  color: rgba(0, 212, 255, 0.4);
-  letter-spacing: 0.12em;
-  margin-bottom: 0.6rem;
-}
 
 .tech-pills {
   display: flex;
@@ -569,8 +562,7 @@ canvas {
 /* ── CTA buttons ────────────────────────────────────────────────── */
 .cta-group {
   display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
+  gap: .55rem;
   opacity: 0;
   animation: fadeSlideUp 0.5s ease forwards 1.3s;
 }
@@ -590,6 +582,14 @@ canvas {
   border: none;
   border-radius: 2px;
   transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.cta-group button {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding-inline: .5rem;
+  letter-spacing: .06em;
+  min-height: 2.75rem;
 }
 
 .btn-icon {
@@ -765,10 +765,6 @@ canvas {
     margin-bottom: 1.75rem;
   }
 
-  .stack-label {
-    font-size: 0.65rem;
-    margin-bottom: 0.5rem;
-  }
 
   .tech-pills {
     gap: 0.4rem;
@@ -874,9 +870,6 @@ canvas {
     margin-bottom: 1.5rem;
   }
 
-  .stack-label {
-    font-size: 0.62rem;
-  }
 
   .tech-pills {
     gap: 0.35rem;
@@ -958,7 +951,7 @@ canvas {
 
 .sat-label {
   display: inline-block;
-  width: 20ch;
+  width: 9ch;
 }
 
 .sat-sep {
@@ -969,4 +962,127 @@ canvas {
   display: inline-block;
   width: 7ch;
   text-align: right;
+}
+
+.scene-canvas { touch-action: pan-y; width: 51%; }
+.hero-content { max-width: min(610px, 44vw); }
+.skill-switch, .orbit-controls {
+  display: flex;
+  align-items: center;
+  font: .85rem var(--mono);
+  color: #a4c6de;
+  gap: .6rem;
+}
+.skill-switch { margin-bottom: .7rem; }
+.skill-switch button, .orbit-controls button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: #061327bb;
+  border: 1px solid #264561;
+  border-radius: 4px;
+  padding: .5rem .7rem;
+}
+.skill-switch button[aria-pressed=true], .skill-switch button:hover,
+.orbit-controls button:hover {
+  background: #103650;
+  border-color: var(--cyan);
+  color: #81ecff;
+}
+.orbit-controls {
+  position: absolute;
+  z-index: 6;
+  right: 0;
+  width: 51%;
+  bottom: 17%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.orbit-controls .boosted { color: var(--green); border-color: currentColor; }
+@media (min-width: 961px) {
+  .landing-wrapper { min-height: 740px; }
+  .tech-stack { min-height: 12rem; }
+  .title-text { letter-spacing: .015em; }
+  .name { font-size: clamp(2.6rem, 5.3vw, 5.6rem); }
+  .pill { padding: .32rem .56rem; }
+  .hero-overlay { padding-left: 5vw; }
+}
+@media (max-width: 960px) {
+  .landing-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100dvh;
+    padding: 4.2rem 1rem 1.5rem;
+  }
+  .hero-overlay { position: relative; padding: 0; order: 1; }
+  .hero-content { max-width: 100%; width: 100%; }
+  .name { font-size: clamp(1.8rem, 8vw, 3rem); }
+  .tech-stack, .tagline { margin-bottom: 1rem; }
+  .cta-group { gap: .5rem; }
+  .cta-group button { padding: .7rem .45rem; }
+  .scene-canvas {
+    position: relative;
+    width: 100%;
+    flex: 1 0 clamp(235px, 34vh, 360px);
+    height: clamp(235px, 34vh, 360px);
+    order: 2;
+  }
+  .orbit-controls { position: relative; width: 100%; bottom: auto; order: 3; font-size: .79rem; }
+  .destroy-btn { position: relative; order: 4; bottom: auto; right: auto; align-self: center; margin-top: 1rem; }
+  .scroll-hint, .sat-coords, .orbit-controls span { display: none; }
+  .tech-pills { gap: .3rem; }
+  .pill { padding: .32rem .44rem; }
+  .pill::before { content: none; }
+  .skill-switch { font-size: .82rem; }
+}
+
+.scanner {
+  position: absolute;
+  top: 12%;
+  right: 0;
+  width: 51%;
+  display: grid;
+  justify-items: center;
+  z-index: 6;
+  pointer-events: none;
+}
+.discovery {
+  width: min(94%, 26rem);
+  padding: .8rem 2.4rem .8rem 1rem;
+  position: relative;
+  background: #071729f5;
+  border: 1px solid #30526b;
+  border-left: 3px solid var(--green);
+  border-radius: 5px;
+  pointer-events: auto;
+}
+.discovery strong { color: #ffda88; font: 1rem var(--mono); }
+.discovery p { margin-top: .3rem; font-size: .88rem; line-height: 1.45; color: #def1ff; }
+.dismiss {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: .5rem .75rem;
+  font-size: 1.3rem;
+  background: transparent;
+  color: #bfd9ef;
+  border: none;
+  cursor: pointer;
+}
+.orbit-controls .scan { color: #ffda88; border-color: #896f42; }
+@media (min-width: 961px) and (max-width: 1160px) {
+  .orbit-controls span { display: none; }
+}
+@media (max-width: 960px) {
+  .scanner { position: relative; order: 3; width: 100%; top: auto; }
+  .orbit-controls .scan { flex-basis: 100%; }
+  .orbit-controls { max-width: 24rem; align-self: center; }
+  .orbit-controls button { flex-grow: 1; }
+  .discovery { width: min(100%, 26rem); margin-bottom: .65rem; }
+  .orbit-controls { gap: .35rem; }
+  .orbit-controls button { padding: .55rem .45rem; }
+}
+@media (max-width: 550px) {
+  .cta-group { flex-direction: column; }
 }

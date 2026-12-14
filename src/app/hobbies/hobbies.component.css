@@ -1,0 +1,87 @@
+@import '../achievement-badge.css';
+
+:host { display: block; }
+
+section {
+  position: relative;
+  scroll-snap-align: start;
+  min-height: 100dvh;
+  padding: clamp(3rem, 8vh, 6rem) 5vw;
+  display: grid;
+  grid-template-columns: minmax(0, 1100px);
+  place-content: center;
+  gap: 2rem;
+  background: radial-gradient(ellipse at 45% 50%, #12254990, transparent 75%);
+}
+
+header span {
+  font: .85rem var(--mono);
+  letter-spacing: .09em;
+  color: var(--cyan);
+}
+
+h2 {
+  font: 700 clamp(1.6rem, 4vw, 2.6rem) var(--display);
+  margin: .4rem 0 .75rem;
+}
+
+p { color: #b6cde3; line-height: 1.6; }
+
+.overview {
+  padding: clamp(1rem, 2vw, 1.6rem);
+  border: 1px solid #30526b;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #132d46f5, #071122f5);
+}
+.summary {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  color: #ffda88;
+  font: .85rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  border-bottom: 3px solid #efbc57;
+  padding-bottom: .45rem;
+  margin-bottom: .9rem;
+}
+.summary b { white-space: nowrap; }
+.achievements {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+}
+article {
+  --accent: #60d9ff;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.3rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: #050f1ebd;
+  border: 1px solid #20364e;
+  border-radius: 4px;
+}
+article:nth-child(2) { --accent: #be9bff; }
+article:nth-child(3) { --accent: #ffda88; }
+article:nth-child(4) { --accent: #64efbe; }
+article:last-child { grid-column: 1 / -1; --accent: #ffac87; align-items: center; }
+svg {
+  width: 60%;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+h3 { font-size: 1.05rem; color: white; margin-bottom: .55rem; }
+ul { padding-left: 1rem; color: #c2d4e5; font-size: .94rem; line-height: 1.65; }
+li::marker { color: var(--accent); }
+
+@media (max-width: 760px) {
+  section { gap: 1.25rem; padding-inline: 4vw; }
+  .overview { padding: .7rem; }
+  .achievements { grid-template-columns: 1fr; gap: .5rem; }
+  article { gap: .85rem; padding: .85rem; overflow-wrap: anywhere; }
+  h3 { font-size: 1rem; }
+  ul { font-size: .9rem; }
+}
