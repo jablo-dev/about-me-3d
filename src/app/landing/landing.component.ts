@@ -4,6 +4,9 @@ import {
   OnDestroy,
   ViewChild,
   AfterViewInit,
+  afterNextRender,
+  inject,
+  Injector,
   NgZone,
   ChangeDetectorRef,
 } from '@angular/core';
@@ -12,24 +15,36 @@ import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { BackgroundSceneService } from '../services/background-scene.service';
 import { SpaceSceneService } from '../services/space-scene.service';
 import { TechNavigationService } from '../services/tech-navigation.service';
+import { PlanetService } from '../services/planet.service';
 import { MoonService } from '../services/moon.service';
 import { ProjectsComponent } from '../projects/projects.component';
+import { PROJECT_CARDS } from '../config/project-cards.config';
 import { ContactComponent } from '../contact/contact.component';
+import { HobbiesComponent } from '../hobbies/hobbies.component';
 
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, TranslatePipe, ProjectsComponent, ContactComponent],
+  imports: [CommonModule, TranslatePipe, ProjectsComponent, HobbiesComponent, ContactComponent],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.css',
 })
 export class LandingComponent implements AfterViewInit, OnDestroy {
   @ViewChild('canvas') private canvasRef!: ElementRef<HTMLCanvasElement>;
   @ViewChild('sceneCanvas') private sceneCanvasRef!: ElementRef<HTMLCanvasElement>;
+  private readonly injector = inject(Injector);
+  @ViewChild('controls') private controls!: ElementRef<HTMLElement>;
+  @ViewChild(ContactComponent) private contact?: ContactComponent;
 
   private animationId!: number;
   private clock = Date.now();
   private lastMoonUpdate = 0;
+
+  hardware = false;
+  readonly softwareSkills = ['Angular', '.NET', 'SpringBoot', 'TypeScript', 'JavaScript', 'HTML',
+    'CSS', 'Java', 'C#', 'MySQL', 'PHP', 'Git', 'Jest', 'Teamwork', 'Scrum', 'Unity 6',
+    'Unreal 5', 'Godot 4', 'WebGL', 'ThreeJS', 'REST API'];
+  readonly hardwareSkills = PROJECT_CARDS.find(card => card.id === 'systems')!.techstack;
 
   currentDate = '';
   currentLang = 'en';
@@ -49,7 +64,8 @@ export class LandingComponent implements AfterViewInit, OnDestroy {
     private backgroundSceneService: BackgroundSceneService,
     private spaceSceneService: SpaceSceneService,
     private techNavigation: TechNavigationService,
-    private moonService: MoonService
+    readonly planet: PlanetService,
+    readonly moonService: MoonService
   ) {
     this.translate.addLangs(['en', 'de']);
     this.translate.setDefaultLang('en');
@@ -86,9 +102,10 @@ export class LandingComponent implements AfterViewInit, OnDestroy {
     window.addEventListener('resize', this.onResize);
     this.sceneCanvasRef.nativeElement.addEventListener('click', this.onSceneClick);
     this.sceneCanvasRef.nativeElement.addEventListener('mousemove', this.onSceneHover);
-    this.sceneCanvasRef.nativeElement.addEventListener('mousedown', this.onSceneDragStart);
-    window.addEventListener('mousemove', this.onSceneDrag);
-    window.addEventListener('mouseup', this.onSceneDragEnd);
+    this.sceneCanvasRef.nativeElement.addEventListener('pointerdown', this.onSceneDragStart);
+    window.addEventListener('pointermove', this.onSceneDrag);
+    window.addEventListener('pointerup', this.onSceneDragEnd);
+    window.addEventListener('pointercancel', this.onSceneDragEnd);
   }
 
   private removeEventListeners(): void {
@@ -96,9 +113,10 @@ export class LandingComponent implements AfterViewInit, OnDestroy {
     window.removeEventListener('resize', this.onResize);
     this.sceneCanvasRef?.nativeElement.removeEventListener('click', this.onSceneClick);
     this.sceneCanvasRef?.nativeElement.removeEventListener('mousemove', this.onSceneHover);
-    this.sceneCanvasRef?.nativeElement.removeEventListener('mousedown', this.onSceneDragStart);
-    window.removeEventListener('mousemove', this.onSceneDrag);
-    window.removeEventListener('mouseup', this.onSceneDragEnd);
+    this.sceneCanvasRef?.nativeElement.removeEventListener('pointerdown', this.onSceneDragStart);
+    window.removeEventListener('pointermove', this.onSceneDrag);
+    window.removeEventListener('pointerup', this.onSceneDragEnd);
+    window.removeEventListener('pointercancel', this.onSceneDragEnd);
   }
 
   private animate = (): void => {
@@ -107,6 +125,7 @@ export class LandingComponent implements AfterViewInit, OnDestroy {
 
     this.backgroundSceneService.animate(t);
     this.spaceSceneService.animate();
+    this.contact?.animate(t);
 
     const now = Date.now();
     if (now - this.lastMoonUpdate >= 1000) {
@@ -119,8 +138,23 @@ export class LandingComponent implements AfterViewInit, OnDestroy {
     }
   };
 
+  scan(): void {
+    this.planet.scan();
+    this.showScanControls();
+  }
+
+  private showScanControls(): void {
+    afterNextRender(() => {
+      if (window.matchMedia('(max-width: 960px)').matches) {
+        this.controls.nativeElement.scrollIntoView({ block: 'nearest' });
+      }
+    }, { injector: this.injector });
+  }
+
   private onSceneClick = (e: MouseEvent): void => {
+    const previous = this.planet.selected();
     this.spaceSceneService.handleClick(e, this.sceneCanvasRef.nativeElement);
+    if (previous !== this.planet.selected()) this.showScanControls();
   };
 
   private onSceneHover = (e: MouseEvent): void => {
@@ -145,7 +179,6 @@ export class LandingComponent implements AfterViewInit, OnDestroy {
 
   private onResize = (): void => {
     this.backgroundSceneService.resize();
-    this.spaceSceneService.resize(this.sceneCanvasRef.nativeElement);
   };
 
   toggleLang(): void {
@@ -154,22 +187,12 @@ export class LandingComponent implements AfterViewInit, OnDestroy {
   }
 
   navigateToTech(tech: string): void {
-    this.scrollToProjects();
+    this.scrollToSection('projects');
     this.techNavigation.navigateToTech(tech);
   }
 
-  scrollToProjects(): void {
-    const projectsSection = document.getElementById('projects-section');
-    if (projectsSection) {
-      projectsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  scrollToContact(): void {
-    const contactSection = document.getElementById('contact-section');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  scrollToSection(section: 'projects' | 'hobbies' | 'contact'): void {
+    document.getElementById(section + '-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   openDestroyDialog(): void {

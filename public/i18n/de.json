@@ -2,7 +2,7 @@
   "status": {
     "online": "SYS_ONLINE",
     "stardate": "STERNDATUM",
-    "satellite": "SATELLITE_POS"
+    "satellite": "MOND_POS"
   },
   "hero": {
     "prompt": "SUBJEKT_IDENTIFIZIEREN",
@@ -11,9 +11,17 @@
     "tagline_highlight_1": "Science-Fiction",
     "tagline_and": "ist mein",
     "tagline_highlight_2": "Kraftstoff",
-    "stack_label": "$ stack --auflisten",
     "btn_projects": "Missionsberichte",
-    "btn_contact": "Kontakt aufnehmen"
+    "btn_contact": "Kontakt aufnehmen",
+    "hardware": "Hardware & Systeme",
+    "software": "Software",
+    "boost": "Mond beschleunigen",
+    "pause": "Orbit pausieren",
+    "resume": "Orbit fortsetzen",
+    "drag": "Planet ziehen",
+    "boosting": "Schub aktiv",
+    "vm": "Virtuelle Maschinen",
+    "assembly": "PC-Bau"
   },
   "scroll": "SCROLLEN ZUM FORTFAHREN",
   "destroy": {
@@ -32,64 +40,344 @@
   },
   "projects": {
     "section_label": "MISSION_LOGS",
-    "title": "Meine Erfahrung als Software-Entwickler",
-    "subtitle": "// TECHNOLOGIE-STACK & PROJEKTE",
-    "tech_stack": "TECH_STACK:",
-    "learnings": "ERKENNTNISSE:",
+    "title": "Skills im Einsatz",
     "visit_project": "PROJEKT BESUCHEN ↗",
     "state_ongoing": "LAUFEND",
     "state_ongoing_main_focus": "LAUFEND · HAUPTFOKUS",
     "state_finished": "ABGESCHLOSSEN",
     "state_canceled": "ABGEBROCHEN",
     "wintools": {
-      "title": "Windows Desktop Tools",
-      "description": "Bei meinem aktuellen Arbeitgeber habe ich zahlreiche Tools entwickelt, die eine On-Premise-Legacy-Software um moderne Features erweitert haben. Darunter die Möglichkeit, in Office-Word-Dokumenten automatisierte QR-Codes für Rechnungen und andere Dokumente zu platzieren sowie eine Kommunikationsschnittstelle zwischen beiden Anwendungen für den Datenaustausch. Als privates Hobby-Projekt habe ich zusätzlich ein Desktop-Datenbanktool mit einem Windows Forms UI entwickelt, das eine darunter liegende SQLite-Datenbank visualisiert, Statistiken anhand der Ergebnisse darstellt und das einfache Anlegen, Bearbeiten und Löschen von Datensätzen ermöglicht.",
-      "details": "Durch diese Projekte habe ich gelernt, wie man Legacy-Systeme durch externe Tools pragmatisch modernisiert, ohne den Kern der Anwendung anzutasten. Die Entwicklung der Kommunikationsschnittstelle hat mir ein tiefes Verständnis für Inter-Prozess-Kommunikation und Datenformate vermittelt. Das eigenständige Datenbankprojekt hat meine Fähigkeiten in der UI-Entwicklung mit Windows Forms sowie im Umgang mit SQLite deutlich gestärkt."
+      "title": "Uniface modernisieren",
+      "achievements": [
+        {
+          "skill": "Legacy-Integration",
+          "points": [
+            "Bestehende Uniface-Software mit C#- und .NET-Tools erweitert.",
+            "Datenaustausch zwischen Uniface und den Tools umgesetzt."
+          ]
+        },
+        {
+          "skill": "Windows Forms",
+          "points": [
+            "Neue Funktionen über Windows-Forms-Oberflächen zugänglich gemacht.",
+            "Zusatzfunktionen in die gewohnten Arbeitsabläufe eingebunden."
+          ]
+        },
+        {
+          "skill": "Word-Automatisierung",
+          "points": [
+            "QR-Codes automatisch in Word-Dokumente eingefügt.",
+            "Funktion für Rechnungen und weitere Dokumente umgesetzt."
+          ]
+        }
+      ]
     },
     "legacyweb": {
-      "title": "Eigenverantwortliche Instandhaltung von Legacy-Webanwendungen",
-      "description": "Bei meinem aktuellen Arbeitgeber bin ich alleinverantwortlich für die Instandhaltung diverser Intranet-Webanwendungen, die vor meiner Einstellung entwickelt wurden. Im Laufe der Jahre habe ich zahlreiche Bugs behoben und die Anwendungen um Features erweitert, die von Kunden gewünscht wurden. Da es sich um On-Premise-Webanwendungen handelt, habe ich zusätzlich bei diversen Kunden die Webumgebungen auf deren Servern installiert, inklusive der dazugehörigen Infrastruktur und Konfiguration.",
-      "details": "Diese Arbeit hat mir beigebracht, mich schnell in fremden, gewachsenen Codebasen zurechtzufinden und Änderungen mit minimalem Risiko durchzuführen. Die eigenverantwortliche Betreuung der Anwendungen hat mein Verständnis für den gesamten Lebenszyklus einer Webanwendung – von der Entwicklung bis zum Deployment beim Kunden – erheblich vertieft. Ich habe gelernt, pragmatisch zu priorisieren und stabile Lösungen für produktive Systeme zu liefern."
+      "title": "Intranet-Anwendungen",
+      "achievements": [
+        {
+          "skill": "Anwendungswartung",
+          "points": [
+            "Mehrere bestehende Webanwendungen allein übernommen.",
+            "Fehler in fremdem Code eingegrenzt und behoben."
+          ]
+        },
+        {
+          "skill": "Weiterentwicklung",
+          "points": [
+            "Kundenwünsche in bestehende Intranet-Anwendungen eingebaut.",
+            "Funktionen im laufenden Betrieb erweitert."
+          ]
+        },
+        {
+          "skill": "Installation vor Ort",
+          "points": [
+            "Webumgebungen auf Kundenservern installiert.",
+            "Infrastruktur an mehreren Standorten eingerichtet."
+          ]
+        }
+      ]
     },
     "saas": {
-      "title": "Moderne Webentwicklung als Software-as-a-Service in der Cloud",
-      "description": "Neuentwicklung unserer On-Premise-Software bei meinem aktuellen Arbeitgeber, die die bestehenden On-Premise-Programme schrittweise als Software-as-a-Service in die Cloud überführt. Zunächst als Full-Stack-Entwickler mit Java und Spring am Backend mitgewirkt. Nach einem teaminternen Split in Front- und Backend-Entwicklung auf Frontend-Entwicklung mit Angular spezialisiert, da ich bereits fundierte Webkenntnisse mit HTML, CSS und JavaScript mitbrachte. Während der Entwicklung eng mit dem gesamten Team API-Konzepte abgestimmt, damit Front- und Backend-Entwicklung Hand in Hand gehen. Die Anwendung wurde zunehmend mit Jest-Unit-Tests ausgestattet und iterativ in agilen Prozessen optimiert. Beispielhafte Features: Web-Postfächer, E-Mail-Versand, E-Mail-Vorlagen mit interaktiven Textbausteinen sowie globale Services über eine gemeinsame Library. Erfolgreiche Versions-Upgrades von Angular 19 bis 22 durchgeführt sowie stetige Kontrolle und Behebung von CVEs.",
-      "details": "Dieses Projekt hat mir gezeigt, wie wichtig enge Abstimmung zwischen Front- und Backend-Teams bei der API-Konzeption ist. Ich habe gelernt, skalierbare und wartbare Angular-Anwendungen mit State Management, Unit-Tests und wiederverwendbaren Libraries zu entwickeln. Die regelmäßigen Versions-Upgrades und CVE-Behebungen haben mein Bewusstsein für Sicherheit und langfristige Wartbarkeit von Software deutlich geschärft."
+      "title": "Angular & Cloud-SaaS",
+      "achievements": [
+        {
+          "skill": "Rechnungsprozesse",
+          "points": [
+            "Angular-Webanwendung für den gesamten Rechnungsablauf entwickelt.",
+            "Postfächer und E-Mail-Vorlagen mit interaktiven Textbausteinen umgesetzt."
+          ]
+        },
+        {
+          "skill": "API-Design",
+          "points": [
+            "API gemeinsam mit Frontend- und Backend-Team entworfen.",
+            "Am Backend mit Java und Spring mitgearbeitet."
+          ]
+        },
+        {
+          "skill": "Tests & Sicherheit",
+          "points": [
+            "Unit-Tests mit Jest geschrieben und Angular von 19 auf 22 aktualisiert.",
+            "Bekannte Sicherheitslücken verfolgt und behoben."
+          ]
+        }
+      ]
     },
     "ggdb": {
-      "title": "Eigene Full-Stack-Webanwendung",
-      "description": "Als leidenschaftlicher Gamer habe ich eine Webanwendung entwickelt, mit der man tracken kann, welche Spiele man durchgespielt hat und wie viel Spaß man mit ihnen hatte – inklusive Bewertungssystem. Die Anwendung bietet zahlreiche Anpassungsoptionen wie einen Theme-Picker sowie optionale Features wie Time-Tracking. Der gesamte Entwicklungsprozess – von Planung und Konzeption über die Entwicklung des Frontends mit Angular und des Backends mit PHP und MySQL bis hin zum Deployment auf meinem eigenen Server und der Versionskontrolle – lag vollständig in meiner Hand. Aus den getrackten Spielen werden Statistiken und diverse Ansichten generiert, mit denen man seinen jährlichen Spielfortschritt verfolgen kann. Jedes Update wird von sorgfältig gepflegten Patchnotes begleitet. Die Anwendung ist derzeit nicht öffentlich, sondern nur auf Einladung zugänglich. Eine freie, öffentliche Version ist für die Zukunft geplant. Bei Interesse kann man mich jederzeit per E-Mail kontaktieren – ich stelle gerne einen Demo-Zugang bereit.",
-      "details": "Dieses Projekt hat mir umfassende Erfahrung in der eigenständigen Planung und Umsetzung einer vollständigen Webanwendung für mehrere Nutzer vermittelt. Von der Datenbankmodellierung über die REST-API bis hin zum Deployment habe ich jeden Aspekt selbst verantwortet. Besonders wertvoll war die Erfahrung, eine Anwendung langfristig zu betreiben, zu pflegen und iterativ weiterzuentwickeln."
+      "title": "GGDB · Full-Stack-App",
+      "achievements": [
+        {
+          "skill": "Produktentwicklung",
+          "points": [
+            "Spieletracker mit Bewertungen und Spielzeit in Angular gebaut.",
+            "Jahresfortschritt pro Spieler visualisiert."
+          ]
+        },
+        {
+          "skill": "Backend-Entwicklung",
+          "points": [
+            "Spieldaten in MySQL modelliert.",
+            "REST-API in PHP entworfen und umgesetzt."
+          ]
+        },
+        {
+          "skill": "Betrieb & Wartung",
+          "points": [
+            "App auf meinem eigenen Server bereitgestellt und gewartet.",
+            "Updates dokumentiert. Demozugang auf Anfrage per E-Mail."
+          ]
+        }
+      ]
     },
     "gamedev": {
       "title": "Spieleentwicklung",
-      "description": "Konzeption und Prototyping eigener Computerspiele. Diverse kleinere Projekte mit der Unreal Engine, Unity und Godot 4 umgesetzt, um ein Gefühl für die jeweiligen Engines zu bekommen. Nebenbei immer wieder kleinere Anpassungen an Assets vorgenommen, beispielsweise mit Blender. Durch die gesammelte Erfahrung konnte ich gut einschätzen, welche Engine am besten zu einem größeren Spieleprojekt passt. Aktuell entwickle ich mit Godot 4 mein erstes eigenes Spiel, für das ich bereits ein Konzept und einen Prototyp erstellt habe und das ich als Hobbyprojekt stetig weiterentwickle.",
-      "details": "Die Arbeit mit verschiedenen Game Engines hat mir ein breites Verständnis für unterschiedliche Entwicklungsphilosophien vermittelt – von Unreals visuellem Blueprint-System über Unitys komponentenbasierte Architektur bis hin zu Godots schlankem, szenenbasiertem Ansatz. Ich habe gelernt, wie man Spielmechaniken konzipiert, Prototypen schnell umsetzt und Assets mit Blender und Aseprite erstellt. Die Erfahrung hilft mir, technische Entscheidungen in der Spieleentwicklung fundiert zu treffen."
+      "achievements": [
+        {
+          "skill": "Sammelkartenspiel",
+          "points": [
+            "Ich entwickle ein eigenes erzählgetriebenes Sammelkartenspiel.",
+            "Dafür habe ich ein eigenes Regelwerk entworfen."
+          ]
+        },
+        {
+          "skill": "Prototyping in Godot 4",
+          "points": [
+            "Spielmechaniken für ein eigenes Spiel entworfen.",
+            "Einen spielbaren Prototyp in Godot 4 umgesetzt."
+          ]
+        },
+        {
+          "skill": "Engine-Vergleich",
+          "points": [
+            "Kleine Projekte in Unreal, Unity und Godot abgeschlossen.",
+            "Blueprints, Komponenten und Szenen verglichen."
+          ]
+        },
+        {
+          "skill": "Spielgrafik",
+          "points": [
+            "3D-Assets in Blender bearbeitet.",
+            "Pixelgrafiken mit Aseprite erstellt."
+          ]
+        }
+      ]
     },
     "agile": {
-      "title": "Agile Software-Entwicklung",
-      "description": "Sowohl bei meinem Arbeitgeber als auch bei meinen privaten Projekten lege ich hohen Wert auf agile Entwicklung. Im Team ermöglichen uns Daily Standups, Blocker schnell zu identifizieren und in der Regel zügig zu lösen. Daily Checkouts geben die Möglichkeit, einen Überblick über den gesamten Entwicklungsstand zu behalten. In regelmäßigen Retrospektiven besprechen wir teaminterne, aber auch firmenübergreifende Abläufe und erarbeiten daraus zielführende Action-Items zur kontinuierlichen Verbesserung. Bei meinen privaten Solo-Projekten übertrage ich diese Prinzipien auf meinen eigenen Workflow: Ich plane in Iterationen, halte Fortschritt und offene Punkte in strukturierten Notizen fest und reflektiere regelmäßig, was gut läuft und was ich optimieren kann – ganz ohne Team, aber mit derselben Disziplin.",
-      "details": "Agile Methoden haben mir gezeigt, dass regelmäßige Kommunikation und strukturierte Reflexion der Schlüssel zu nachhaltigem Fortschritt sind – im Team wie auch alleine. Ich habe gelernt, wie man Blocker frühzeitig erkennt, Prioritäten klar kommuniziert und Prozesse iterativ verbessert. Die Übertragung agiler Prinzipien auf Solo-Projekte hat mir zudem geholfen, disziplinierter und fokussierter zu arbeiten."
+      "title": "Agile Teamarbeit",
+      "achievements": [
+        {
+          "skill": "Teamkoordination",
+          "points": [
+            "Hindernisse im täglichen Stand-up angesprochen.",
+            "Fortschritt am Tagesende mit dem Team abgeglichen."
+          ]
+        },
+        {
+          "skill": "Retrospektiven",
+          "points": [
+            "Abläufe im Team und im Unternehmen überprüft.",
+            "Aus Feedback konkrete Maßnahmen abgeleitet."
+          ]
+        },
+        {
+          "skill": "Eigenorganisation",
+          "points": [
+            "Private Projekte in Iterationen geplant.",
+            "Offene Aufgaben dokumentiert und Prioritäten angepasst."
+          ]
+        }
+      ]
     },
     "aboutme": {
-      "title": "Dieses Portfolio — Über mich",
-      "description": "Diese Website wurde entwickelt, um die Möglichkeiten moderner Webentwicklung mit 3D-basierten Umgebungen zu demonstrieren. Mit Angular als Framework sowie WebGL und Three.js habe ich eine interaktive 3D-Weltraumszene mit einem rotierenden Planeten, dynamischen Sternenfeldern und animierten Labels erstellt – alles in Echtzeit im Browser gerendert. Das Projekt zeigt, wie weit browserbasiertes 3D-Rendering heute reicht, und dient als kreatives Experimentierfeld an der Schnittstelle von Softwareentwicklung und visuellem Design.",
-      "details": "Die Entwicklung dieses Projekts hat mein Verständnis von WebGL und Three.js vertieft – von Szenenmanagement und Kamerasteuerung über Raycasting für Interaktionen bis hin zur Performance-Optimierung für Echtzeit-Rendering. Die nahtlose Integration eines 3D-Canvas in eine Angular-Anwendung hat mir gezeigt, wie man den Angular-Lifecycle mit einem nativen WebGL-Rendering-Loop verbindet. Das Projekt hat meine Leidenschaft dafür gestärkt, die Grenzen dessen auszuloten, was im Browser möglich ist."
+      "title": "3D-Webportfolio",
+      "achievements": [
+        {
+          "skill": "Echtzeitgrafik",
+          "points": [
+            "Rotierenden Planeten mit Three.js und WebGL gerendert.",
+            "Sternenfelder und Beschriftungen im Browser animiert."
+          ]
+        },
+        {
+          "skill": "3D-Interaktion",
+          "points": [
+            "Kamerasteuerung umgesetzt.",
+            "Auswahl von Objekten per Raycasting erkannt."
+          ]
+        },
+        {
+          "skill": "Angular-Integration",
+          "points": [
+            "Renderloop mit dem Angular-Lebenszyklus verbunden.",
+            "Szenendarstellung für Echtzeit-Updates optimiert."
+          ]
+        }
+      ]
     },
     "aidev": {
       "title": "KI-gestützte Entwicklung",
-      "description": "Seit etwa einem Jahr setze ich zunehmend KI-gestützte Werkzeuge in der Webentwicklung bei meinem aktuellen Arbeitgeber ein und verfolge dabei hautnah die rapide steigende Qualität der verfügbaren Modelle. Ich beschäftige mich aktiv mit der aktuellen Entwicklung und integriere KI zunehmend in meinen Berufsalltag. Dabei habe ich gelernt, wie man agentisch entwickelt, Prompts durch strukturierte Markdowns verbessert und MCP-Server einrichtet und konfiguriert. Dabei behalte ich stets den tatsächlichen Output der KI kritisch im Blick, um Ergebnisse sinnvoll zu bewerten und gezielt zu optimieren.",
-      "details": "Der Einsatz von KI-Werkzeugen hat mir gezeigt, wie wichtig es ist, die Ausgaben kritisch zu hinterfragen und nicht blind zu übernehmen. Ich habe gelernt, wie man durch präzises Prompting und strukturierte Kontextdokumente die Qualität der KI-Ausgaben deutlich steigern kann. Die Erfahrung mit agentischer Entwicklung und MCP-Servern hat mir ein tiefes Verständnis für die Möglichkeiten und Grenzen aktueller KI-Werkzeuge in der professionellen Softwareentwicklung vermittelt."
+      "achievements": [
+        {
+          "skill": "Coding-Agenten",
+          "points": [
+            "KI-Agenten in der Webentwicklung eingesetzt.",
+            "Programmierassistenten in den Arbeitsalltag integriert."
+          ]
+        },
+        {
+          "skill": "Werkzeugintegration",
+          "points": [
+            "MCP-Server eingerichtet und konfiguriert.",
+            "Projektkontext für Agenten in Markdown strukturiert."
+          ]
+        },
+        {
+          "skill": "Qualitätsprüfung",
+          "points": [
+            "Generierten Code auf Fehler geprüft.",
+            "Prompts anhand der Ergebnisse überarbeitet."
+          ]
+        }
+      ]
+    },
+    "unlocked": "Erfolge freigeschaltet",
+    "choose": "Projekt wählen",
+    "active": "In Arbeit",
+    "state_experience": "PRAXISERFAHRUNG",
+    "systems": {
+      "title": "Hardware & Netzwerke",
+      "achievements": [
+        {
+          "skill": "PC-Bau und Reparatur",
+          "points": [
+            "Mehrere Desktop-PCs selbst aus Einzelteilen zusammengebaut.",
+            "Hardware- und Softwareprobleme im Bekanntenkreis behoben."
+          ]
+        },
+        {
+          "skill": "Betriebssysteme",
+          "points": [
+            "Windows und macOS installiert und genutzt.",
+            "Linux installiert und mit CachyOS gearbeitet."
+          ]
+        },
+        {
+          "skill": "Netzwerke",
+          "points": [
+            "Als Hobby kleinere Netzwerke eingerichtet."
+          ]
+        },
+        {
+          "skill": "Speicher & Virtualisierung",
+          "points": [
+            "Festplatten zu RAID-Verbünden zusammengeschlossen.",
+            "Virtuelle Maschinen auf einem Hypervisor eingerichtet."
+          ]
+        }
+      ]
     }
   },
+  "surface": {
+    "scan": "Umgebung scannen",
+    "next": "Weiter scannen",
+    "close": "Scan schließen",
+    "crater": {
+      "name": "Krater 404",
+      "joke": "Hier sollte ein Berg stehen. Der Link funktioniert bei mir lokal."
+    },
+    "debt": {
+      "name": "Berg der technischen Schulden",
+      "joke": "Nur noch ein kleiner Workaround bis zum Gipfel."
+    },
+    "volcano": {
+      "name": "Stack-Overflow-Vulkan",
+      "joke": "Ursache des Ausbruchs siehe Ursache des Ausbruchs."
+    },
+    "server": {
+      "name": "Der verbotene Serverraum",
+      "joke": "Läuft seit 2009. Wer den Stecker zieht, schreibt die Doku."
+    },
+    "coffee": {
+      "name": "Kaffeeraffinerie",
+      "joke": "Wandelt Kaffeebohnen in Code um. Entkoffeiniert läuft nur der Dark Mode."
+    },
+    "production": {
+      "name": "Produktionsumgebung",
+      "joke": "Freitag, 16:59 Uhr. Der Deploy-Knopf stellt sich schlafend."
+    },
+    "remote": {
+      "name": "100 % Remote",
+      "joke": "Stellenanzeige: „Arbeite von überall.“ Ich pushe meinen ersten Commit vom Mond. Der Recruiter: „Überall auf der Erde.“"
+    }
+  },
+  "hobbies": {
+    "label": "PERSÖNLICHES_LOG",
+    "title": "Nach Feierabend",
+    "intro": "Auch in meiner Freizeit lande ich oft im Weltall. Manchmal aber auch im Central Perk.",
+    "books": "Lieblingsbücher & Hörbücher",
+    "reading": [
+      "Per Anhalter durch die Galaxis",
+      "Metro-Reihe",
+      "Bobiverse-Reihe",
+      "Ready Player One",
+      "Der Astronaut"
+    ],
+    "shows": "Lieblingsserien",
+    "watching": [
+      "Akte X",
+      "Stranger Things",
+      "Stargate",
+      "Supernatural",
+      "Friends",
+      "The Mandalorian",
+      "Star Trek"
+    ],
+    "worlds": "Lieblingsuniversen",
+    "universes": [
+      "Warhammer 40,000",
+      "Star Wars",
+      "Azeroth"
+    ],
+    "activity": "So verbrenne ich Kalorien",
+    "sports": [
+      "Radfahren (gerade pausiert)",
+      "Simracing"
+    ],
+    "travel": "Unterwegs in Europa",
+    "trips": [
+      "Mit meiner Frau erkunde ich Europa mit dem Auto."
+    ]
+  },
   "contact": {
+    "online": "SYSTEM ONLINE",
+    "back": "Zurück in den Orbit",
     "section_label": "OPEN_COMMS",
     "title": "Kontakt",
-    "subtitle": "// KOMMUNIKATIONSKANÄLE INITIALISIEREN",
-    "github_title": "GitHub Repository",
-    "github_desc": "Schau dir einige meiner öffentlichen Projekte auf GitHub an.",
-    "email_title": "E-Mail Kontakt",
-    "email_desc": "Sende mir eine Nachricht für Projektanfragen oder Zusammenarbeit.",
-    "status": "BEREIT ZU EMPFANGEN"
+    "github_title": "GitHub",
+    "github_desc": "Entdecke meine öffentlichen Projekte und sieh dir den Quellcode an.",
+    "email_title": "E-Mail",
+    "email_desc": "Schreib mir zu einer Stelle, einem Projekt oder einer GGDB-Demo.",
+    "status": "EMPFANGSBEREIT"
   }
 }

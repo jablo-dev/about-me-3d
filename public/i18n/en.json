@@ -2,7 +2,7 @@
   "status": {
     "online": "SYS_ONLINE",
     "stardate": "STARDATE",
-    "satellite": "SATELLITE_POS"
+    "satellite": "MOON_POS"
   },
   "hero": {
     "prompt": "IDENTIFY_SUBJECT",
@@ -11,9 +11,17 @@
     "tagline_highlight_1": "Science Fiction",
     "tagline_and": "is my",
     "tagline_highlight_2": "fuel",
-    "stack_label": "$ stack --list",
     "btn_projects": "Mission Logs",
-    "btn_contact": "Open Comms"
+    "btn_contact": "Open Comms",
+    "hardware": "Hardware & systems",
+    "software": "Software",
+    "boost": "Boost moon",
+    "pause": "Pause orbit",
+    "resume": "Resume orbit",
+    "drag": "Drag planet",
+    "boosting": "Boost active",
+    "vm": "Virtual machines",
+    "assembly": "PC assembly"
   },
   "scroll": "SCROLL TO CONTINUE",
   "destroy": {
@@ -32,64 +40,344 @@
   },
   "projects": {
     "section_label": "MISSION_LOGS",
-    "title": "My Experience as a Software Developer",
-    "subtitle": "// TECHNOLOGY STACK & PROJECTS",
-    "tech_stack": "TECH_STACK:",
-    "learnings": "KEY LEARNINGS:",
+    "title": "Skills in action",
     "visit_project": "VISIT PROJECT ↗",
     "state_ongoing": "ONGOING",
     "state_ongoing_main_focus": "ONGOING · MAIN FOCUS",
     "state_finished": "FINISHED",
     "state_canceled": "CANCELED",
     "wintools": {
-      "title": "Windows Desktop Tools",
-      "description": "At my current employer I developed numerous tools that extended an in-house on-premise legacy software with modern features. These include the ability to automatically place QR codes for invoices and other documents inside Microsoft Word files, as well as a communication interface between both applications for data exchange. As a private hobby project I additionally built a desktop database tool with a Windows Forms UI that visualizes an underlying SQLite database, displays statistics based on the data, and allows easy creation, editing, and deletion of records.",
-      "details": "These projects taught me how to pragmatically modernize legacy systems through external tooling without touching the core application. Building the communication interface gave me a deep understanding of inter-process communication and data serialization. The standalone database project significantly strengthened my skills in UI development with Windows Forms and working with SQLite."
+      "title": "Uniface modernization",
+      "achievements": [
+        {
+          "skill": "Legacy integration",
+          "points": [
+            "Extended a Uniface application with tools built in C# and .NET.",
+            "Implemented data exchange between Uniface and the tools."
+          ]
+        },
+        {
+          "skill": "Windows Forms",
+          "points": [
+            "Built Windows Forms interfaces for new features.",
+            "Made those features available within users’ existing workflows."
+          ]
+        },
+        {
+          "skill": "Word automation",
+          "points": [
+            "Automated QR code placement in Word documents.",
+            "Applied the integration to invoices and other documents."
+          ]
+        }
+      ]
     },
     "legacyweb": {
-      "title": "Independent Maintenance of Legacy Web Applications",
-      "description": "At my current employer I am solely responsible for maintaining various intranet web applications that were developed before I joined. Over the years I have fixed numerous bugs and extended the applications with features requested by customers. Since these are on-premise web applications, I have additionally installed the web environments on customer servers at various client sites, including the associated infrastructure and configuration.",
-      "details": "This work taught me how to quickly navigate unfamiliar, organically grown codebases and apply changes with minimal risk. Being solely responsible for these applications deepened my understanding of the full lifecycle of a web application — from development through to customer deployment. I learned to prioritize pragmatically and deliver stable solutions for production systems."
+      "title": "Intranet applications",
+      "achievements": [
+        {
+          "skill": "Application maintenance",
+          "points": [
+            "Took sole responsibility for several inherited web apps.",
+            "Traced and fixed bugs in unfamiliar codebases."
+          ]
+        },
+        {
+          "skill": "Feature development",
+          "points": [
+            "Implemented customer requests in existing intranet apps.",
+            "Extended features while keeping the legacy systems running."
+          ]
+        },
+        {
+          "skill": "On-site deployment",
+          "points": [
+            "Installed web environments on customer servers.",
+            "Configured the supporting infrastructure at multiple sites."
+          ]
+        }
+      ]
     },
     "saas": {
-      "title": "Modern Web Development as Software as a Service in the Cloud",
-      "description": "Greenfield development of our in-house software at my current employer, gradually migrating existing on-premise applications to the cloud as Software-as-a-Service. Initially contributed to the backend as a full-stack developer using Java and Spring. After an internal team split into front- and backend, I specialized in frontend development with Angular, leveraging my existing solid knowledge of HTML, CSS, and JavaScript. Throughout development I worked closely with the entire team to align API concepts so that frontend and backend development go hand in hand. The application was progressively covered with Jest unit tests and continuously optimized through agile processes. Example features include web mailboxes, email sending, email template creation with interactive text modules, and global services provided via a shared library. Successfully performed version upgrades from Angular 19 through 22 and continuously monitored and resolved CVEs.",
-      "details": "This project showed me how critical close collaboration between front- and backend teams is when designing APIs. I learned to build scalable and maintainable Angular applications with state management, unit tests, and reusable libraries. The regular version upgrades and CVE remediation significantly sharpened my awareness of security and long-term software maintainability."
+      "title": "Angular & Cloud SaaS",
+      "achievements": [
+        {
+          "skill": "Invoice workflows",
+          "points": [
+            "Built an Angular web app covering the full invoicing workflow.",
+            "Implemented mailboxes and email templates with interactive text blocks."
+          ]
+        },
+        {
+          "skill": "API design",
+          "points": [
+            "Co-designed the API with the frontend and backend teams.",
+            "Contributed to the Java and Spring backend."
+          ]
+        },
+        {
+          "skill": "Testing & security",
+          "points": [
+            "Wrote Jest unit tests and upgraded Angular from 19 to 22.",
+            "Tracked and fixed known vulnerabilities."
+          ]
+        }
+      ]
     },
     "ggdb": {
-      "title": "Personal Full-Stack Web Application",
-      "description": "As a passionate gamer, I developed a web application that lets you track which games you have completed and how much fun you had — including a full rating system. The application offers numerous customization options such as a theme picker as well as optional features like time tracking. The entire development process — from planning and conception through frontend development with Angular and backend development with PHP and MySQL, to deployment on my own server and version control — was entirely my responsibility. Statistics and various views are generated from the tracked games, allowing you to follow your annual gaming progress. Every update is accompanied by carefully maintained patch notes. The application is currently not public but invite-only. A free, public version is planned for the future. Feel free to contact me by email at any time — I am happy to provide a demo account.",
-      "details": "This project gave me comprehensive experience in independently planning and delivering a complete web application for multiple users. I was responsible for every aspect — from database modeling and REST API design to deployment. Particularly valuable was the experience of operating, maintaining, and iteratively evolving an application over the long term."
+      "title": "GGDB · Full-stack app",
+      "achievements": [
+        {
+          "skill": "Product development",
+          "points": [
+            "Built a game tracker with ratings and playtime in Angular.",
+            "Visualized each player’s yearly progress."
+          ]
+        },
+        {
+          "skill": "Backend development",
+          "points": [
+            "Modeled game data in MySQL.",
+            "Designed and built a REST API in PHP."
+          ]
+        },
+        {
+          "skill": "Deployment & operations",
+          "points": [
+            "Deployed and maintain the app on my own server.",
+            "Document each release. Demo accounts available by email."
+          ]
+        }
+      ]
     },
     "gamedev": {
-      "title": "Game Development",
-      "description": "Conception and prototyping of original computer games. Completed various smaller projects with Unreal Engine, Unity, and Godot 4 to get a feel for each engine. Along the way I made smaller asset adjustments, for example using Blender. The accumulated experience allowed me to make a well-informed decision about which engine suits a larger game project best. I am currently developing my first original game with Godot 4, for which I have already created a concept and prototype, and which I continuously develop as a hobby project.",
-      "details": "Working with multiple game engines gave me a broad understanding of different development philosophies — from Unreal's visual Blueprint system and Unity's component-based architecture to Godot's lean, scene-based approach. I learned how to design game mechanics, rapidly prototype ideas, and create assets with Blender and Aseprite. This experience helps me make well-founded technical decisions in game development."
+      "title": "Game development",
+      "achievements": [
+        {
+          "skill": "Trading card game",
+          "points": [
+            "I’m developing an original, story-driven trading card game.",
+            "I designed a custom ruleset for the game."
+          ]
+        },
+        {
+          "skill": "Godot 4 prototyping",
+          "points": [
+            "Designed mechanics for an original game.",
+            "Built a working prototype in Godot 4."
+          ]
+        },
+        {
+          "skill": "Engine evaluation",
+          "points": [
+            "Completed small projects in Unreal, Unity and Godot.",
+            "Compared Blueprints, components and scene workflows."
+          ]
+        },
+        {
+          "skill": "Art assets",
+          "points": [
+            "Edited 3D assets in Blender.",
+            "Created pixel art with Aseprite."
+          ]
+        }
+      ]
     },
     "agile": {
-      "title": "Agile Software Development",
-      "description": "Both at my employer and in my personal projects, I place great value on agile development. In the team, Daily Standups allow us to quickly identify blockers and resolve them efficiently. Daily Checkouts help maintain a clear overview of the overall development progress. In regular retrospectives we discuss team-internal as well as cross-company processes and derive actionable items for continuous improvement. In my private solo projects I apply the same principles to my own workflow: I plan in iterations, track progress and open points in structured notes, and regularly reflect on what is working well and what I can optimize — without a team, but with the same discipline.",
-      "details": "Agile methods have shown me that regular communication and structured reflection are the key to sustainable progress — whether in a team or working alone. I learned how to identify blockers early, communicate priorities clearly, and improve processes iteratively. Applying agile principles to solo projects has also helped me work in a more disciplined and focused way."
+      "title": "Agile teamwork",
+      "achievements": [
+        {
+          "skill": "Team coordination",
+          "points": [
+            "Raised blockers in daily standups.",
+            "Shared progress at the end of each day."
+          ]
+        },
+        {
+          "skill": "Retrospectives",
+          "points": [
+            "Reviewed team and company processes.",
+            "Turned feedback into concrete action items."
+          ]
+        },
+        {
+          "skill": "Solo delivery",
+          "points": [
+            "Planned personal projects in iterations.",
+            "Tracked open tasks and adjusted priorities."
+          ]
+        }
+      ]
     },
     "aboutme": {
-      "title": "This Portfolio — About Me",
-      "description": "This very website was built to showcase the capabilities of modern web development with 3D-based environments. Using Angular as the framework alongside WebGL and Three.js, I created an interactive 3D space scene with a rotating planet, dynamic star fields, and animated labels — all rendered in real time in the browser. The project demonstrates how far browser-based 3D rendering has come and serves as a creative playground for exploring the intersection of software engineering and visual design.",
-      "details": "Building this project deepened my understanding of WebGL and Three.js, including scene management, camera controls, raycasting for interaction, and performance optimization for real-time rendering. Integrating a 3D canvas seamlessly into an Angular application taught me how to bridge the gap between framework lifecycle and raw WebGL rendering loops. It reinforced my passion for pushing the boundaries of what is possible in the browser."
+      "title": "3D web portfolio",
+      "achievements": [
+        {
+          "skill": "Real-time graphics",
+          "points": [
+            "Rendered a rotating planet with Three.js and WebGL.",
+            "Animated star fields and labels in the browser."
+          ]
+        },
+        {
+          "skill": "3D interaction",
+          "points": [
+            "Implemented camera controls.",
+            "Used raycasting to detect selections in the scene."
+          ]
+        },
+        {
+          "skill": "Angular integration",
+          "points": [
+            "Connected the render loop to Angular’s lifecycle.",
+            "Optimized scene rendering for real-time updates."
+          ]
+        }
+      ]
     },
     "aidev": {
-      "title": "AI-Assisted Development",
-      "description": "For about a year I have been increasingly using AI-assisted tools in web development at my current employer, witnessing first-hand the rapidly improving quality of available models. I actively follow current developments and integrate AI more and more into my daily professional workflow. In doing so I have learned how to develop agentically, how to improve prompts through structured markdown documents, and how to set up and configure MCP servers. Throughout this I maintain a critical eye on the actual AI output to meaningfully evaluate results and optimize them accordingly.",
-      "details": "Working with AI tools has shown me how important it is to critically question outputs rather than accepting them blindly. I learned how precise prompting and well-structured context documents can significantly improve the quality of AI-generated results. Experience with agentic development and MCP servers has given me a deep understanding of the possibilities and limitations of current AI tools in professional software development."
+      "title": "AI-assisted development",
+      "achievements": [
+        {
+          "skill": "Coding agents",
+          "points": [
+            "Used AI agents for web development at work.",
+            "Integrated coding assistants into daily tasks."
+          ]
+        },
+        {
+          "skill": "Tool integration",
+          "points": [
+            "Set up and configured MCP servers.",
+            "Structured project context in Markdown for agents."
+          ]
+        },
+        {
+          "skill": "Output review",
+          "points": [
+            "Reviewed generated code for problems.",
+            "Refined prompts based on the results."
+          ]
+        }
+      ]
+    },
+    "unlocked": "Achievements unlocked",
+    "choose": "Choose project",
+    "active": "Ongoing work",
+    "state_experience": "HANDS-ON EXPERIENCE",
+    "systems": {
+      "title": "Hardware & networks",
+      "achievements": [
+        {
+          "skill": "PC assembly & repair",
+          "points": [
+            "Built several desktop PCs from individual components.",
+            "Fixed hardware and software issues for people I know."
+          ]
+        },
+        {
+          "skill": "Operating systems",
+          "points": [
+            "Installed and used Windows and macOS.",
+            "Installed Linux and worked with CachyOS."
+          ]
+        },
+        {
+          "skill": "Networking",
+          "points": [
+            "Set up small networks as a hobby."
+          ]
+        },
+        {
+          "skill": "Storage & virtualization",
+          "points": [
+            "Configured drives in RAID arrays.",
+            "Set up virtual machines using a hypervisor."
+          ]
+        }
+      ]
     }
   },
+  "surface": {
+    "scan": "Scan surroundings",
+    "next": "Scan next",
+    "close": "Close scan",
+    "crater": {
+      "name": "404 Crater",
+      "joke": "There used to be a mountain here. The link still works on my machine."
+    },
+    "debt": {
+      "name": "Technical Debt Mountain",
+      "joke": "Just one more quick fix to reach the summit."
+    },
+    "volcano": {
+      "name": "Stack Overflow Volcano",
+      "joke": "For the cause of this eruption, see the cause of this eruption."
+    },
+    "server": {
+      "name": "The Forbidden Server Room",
+      "joke": "Running since 2009. Whoever unplugs it writes the docs."
+    },
+    "coffee": {
+      "name": "Coffee Refinery",
+      "joke": "Converts beans into code. On decaf, only dark mode works."
+    },
+    "production": {
+      "name": "Production Environment",
+      "joke": "Friday, 4:59 PM. The deploy button is pretending to be asleep."
+    },
+    "remote": {
+      "name": "100% Remote",
+      "joke": "Job ad: “Work from anywhere.” I push my first commit from the Moon. The recruiter: “Anywhere on Earth.”"
+    }
+  },
+  "hobbies": {
+    "label": "PERSONAL_LOG",
+    "title": "Off duty",
+    "intro": "Even in my spare time, I usually end up in space. Sometimes I end up at Central Perk.",
+    "books": "Favorite books & audiobooks",
+    "reading": [
+      "The Hitchhiker’s Guide to the Galaxy",
+      "Metro series",
+      "Bobiverse series",
+      "Ready Player One",
+      "Project Hail Mary"
+    ],
+    "shows": "Favorite TV shows",
+    "watching": [
+      "The X-Files",
+      "Stranger Things",
+      "Stargate",
+      "Supernatural",
+      "Friends",
+      "The Mandalorian",
+      "Star Trek"
+    ],
+    "worlds": "Favorite universes",
+    "universes": [
+      "Warhammer 40,000",
+      "Star Wars",
+      "Azeroth"
+    ],
+    "activity": "How I burn calories",
+    "sports": [
+      "Cycling (on a break)",
+      "Sim racing"
+    ],
+    "travel": "European road trips",
+    "trips": [
+      "My wife and I love exploring Europe by car."
+    ]
+  },
   "contact": {
+    "online": "SYSTEM ONLINE",
+    "back": "Back to orbit",
     "section_label": "OPEN_COMMS",
     "title": "Contact",
-    "subtitle": "// INITIALIZING COMMUNICATION CHANNELS",
-    "github_title": "GitHub Repository",
-    "github_desc": "Check out some of my public projects on GitHub.",
-    "email_title": "Email Contact",
-    "email_desc": "Send me a message for project inquiries or collaboration.",
+    "github_title": "GitHub",
+    "github_desc": "Explore my public projects and browse the source code.",
+    "email_title": "Email",
+    "email_desc": "Get in touch about a role, a project, or a GGDB demo.",
     "status": "READY TO RECEIVE"
   }
 }

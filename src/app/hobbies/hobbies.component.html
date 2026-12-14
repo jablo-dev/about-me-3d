@@ -1,0 +1,32 @@
+@let log = 'hobbies' | translate;
+<section id="hobbies-section" aria-labelledby="hobbies-heading">
+  <header>
+    <span>[ {{ log.label }} ]</span>
+    <h2 id="hobbies-heading">{{ log.title }}</h2>
+    <p>{{ log.intro }}</p>
+  </header>
+
+  <div class="overview">
+    <div class="summary">
+      {{ 'projects.unlocked' | translate }}
+      <b>{{ categories.length }} / {{ categories.length }}</b>
+    </div>
+    <div class="achievements">
+      @for (category of categories; track category.list) {
+        <article>
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path [attr.d]="category.icon" /></svg>
+          </div>
+          <div>
+            <h3>{{ log[category.title] }}</h3>
+            <ul>
+              @for (item of log[category.list]; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

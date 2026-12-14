@@ -2,7 +2,7 @@
 <canvas #canvas class="global-bg-canvas"></canvas>
 <div class="scanlines" aria-hidden="true"></div>
 
-<div class="landing-wrapper">
+<div class="landing-wrapper" id="orbit" tabindex="-1">
   <canvas #sceneCanvas class="scene-canvas"></canvas>
 
 
@@ -67,39 +67,30 @@
 
       <!-- Tech stack as terminal tags -->
       <div class="tech-stack">
-        <span class="stack-label mono">{{ 'hero.stack_label' | translate }}</span>
+        <div class="skill-switch">
+          <button [attr.aria-pressed]="!hardware" (click)="hardware = false">{{ 'hero.software' | translate }}</button>
+          <button [attr.aria-pressed]="hardware" (click)="hardware = true">{{ 'hero.hardware' | translate }}</button>
+        </div>
         <div class="tech-pills">
-          <span class="pill" (click)="navigateToTech('Angular')">Angular</span>
-          <span class="pill" (click)="navigateToTech('.NET')">.NET</span>
-          <span class="pill" (click)="navigateToTech('SpringBoot')">SpringBoot</span>
-          <span class="pill" (click)="navigateToTech('TypeScript')">TypeScript</span>
-          <span class="pill" (click)="navigateToTech('JavaScript')">JavaScript</span>
-          <span class="pill" (click)="navigateToTech('HTML')">HTML</span>
-          <span class="pill" (click)="navigateToTech('CSS')">CSS</span>
-          <span class="pill" (click)="navigateToTech('JAVA')">JAVA</span>
-          <span class="pill" (click)="navigateToTech('C#')">C#</span>
-          <span class="pill" (click)="navigateToTech('SQL')">SQL</span>
-          <span class="pill" (click)="navigateToTech('PHP')">PHP</span>
-          <span class="pill" (click)="navigateToTech('GIT')">GIT</span>
-          <span class="pill" (click)="navigateToTech('JEST')">JEST</span>
-          <span class="pill" (click)="navigateToTech('Teamwork')">Teamwork</span>
-          <span class="pill" (click)="navigateToTech('Scrum')">Scrum</span>
-          <span class="pill" (click)="navigateToTech('Unity 6')">Unity 6</span>
-          <span class="pill" (click)="navigateToTech('Unreal 5')">Unreal 5</span>
-          <span class="pill" (click)="navigateToTech('Godot 4')">Godot 4</span>
-          <span class="pill" (click)="navigateToTech('WebGL')">WebGL</span>
-          <span class="pill" (click)="navigateToTech('ThreeJS')">ThreeJS</span>
-          <span class="pill" (click)="navigateToTech('REST-API')">REST-API</span>
+          @for (tech of hardware ? hardwareSkills : softwareSkills; track tech) {
+            <button class="pill" (click)="navigateToTech(tech)">
+              {{ tech === 'VMs' ? ('hero.vm' | translate) : tech === 'PC' ? ('hero.assembly' | translate) : tech }}
+            </button>
+          }
         </div>
       </div>
 
       <!-- CTA -->
       <div class="cta-group">
-        <button class="btn-primary" (click)="scrollToProjects()">
+        <button class="btn-primary" (click)="scrollToSection('projects')">
           <span class="btn-icon">⬡</span>
           <span>{{ 'hero.btn_projects' | translate }}</span>
         </button>
-        <button class="btn-outline" (click)="scrollToContact()">
+        <button class="btn-outline" (click)="scrollToSection('hobbies')">
+          <span class="btn-icon" aria-hidden="true">☾</span>
+          <span>{{ 'hobbies.title' | translate }}</span>
+        </button>
+        <button class="btn-outline" (click)="scrollToSection('contact')">
           <span class="btn-icon">◈</span>
           <span>{{ 'hero.btn_contact' | translate }}</span>
         </button>
@@ -108,24 +99,47 @@
     </div>
   </div>
 
+  <div class="scanner" aria-live="polite">
+    @if (planet.sites[planet.selected()]; as site) {
+      <div class="discovery">
+        <button class="dismiss" (click)="planet.scan(-1)" [attr.aria-label]="'surface.close' | translate">×</button>
+        <strong>{{ 'surface.' + site.id + '.name' | translate }}</strong>
+        <p>{{ 'surface.' + site.id + '.joke' | translate }}</p>
+      </div>
+    }
+  </div>
+
+  <div #controls class="orbit-controls">
+    <button class="scan" (click)="scan()">
+      ⟡ {{ (planet.selected() < 0 ? 'surface.scan' : 'surface.next') | translate }}
+      @if (planet.selected() >= 0) { {{ planet.selected() + 1 }}/{{ planet.sites.length }} }
+    </button>
+    <span>↔ {{ 'hero.drag' | translate }}</span>
+    <button (click)="moonService.togglePause()">
+      {{ moonService.paused() ? '▶' : 'Ⅱ' }} {{ (moonService.paused() ? 'hero.resume' : 'hero.pause') | translate }}
+    </button>
+    <button (click)="moonService.boost()" [class.boosted]="moonService.boosting()">
+      » {{ (moonService.boosting() ? 'hero.boosting' : 'hero.boost') | translate }}
+    </button>
+  </div>
+
   <!-- Bottom scroll indicator -->
-  <div class="scroll-hint" (click)="scrollToProjects()">
+  <div class="scroll-hint" (click)="scrollToSection('projects')">
     <span class="mono">{{ 'scroll' | translate }}</span>
     <div class="scroll-line"></div>
   </div>
 
+  <!-- Destroy the universe button -->
+  <button
+    class="destroy-btn"
+    [class.armed]="destroying"
+    [disabled]="destroying"
+    (click)="openDestroyDialog()"
+    [attr.aria-label]="'destroy.button' | translate">
+    <span class="destroy-icon">☢</span>
+    <span class="destroy-label mono">{{ 'destroy.button' | translate }}</span>
+  </button>
 </div>
-
-<!-- Destroy the universe button -->
-<button
-  class="destroy-btn"
-  [class.armed]="destroying"
-  [disabled]="destroying"
-  (click)="openDestroyDialog()"
-  [attr.aria-label]="'destroy.button' | translate">
-  <span class="destroy-icon">☢</span>
-  <span class="destroy-label mono">{{ 'destroy.button' | translate }}</span>
-</button>
 
 <!-- Destroy confirmation overlays -->
 @if (destroyStep > 0) {
@@ -163,6 +177,7 @@
 @if (!gameOver) {
   <!-- Projects section -->
   <app-projects />
+  <app-hobbies />
 
   <!-- Contact section -->
   <app-contact />
