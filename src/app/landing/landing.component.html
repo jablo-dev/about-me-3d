@@ -128,69 +128,8 @@
     <span class="mono">{{ 'scroll' | translate }}</span>
     <div class="scroll-line"></div>
   </div>
-
-  <!-- Destroy the universe button -->
-  <button
-    class="destroy-btn"
-    [class.armed]="destroying"
-    [disabled]="destroying"
-    (click)="openDestroyDialog()"
-    [attr.aria-label]="'destroy.button' | translate">
-    <span class="destroy-icon">☢</span>
-    <span class="destroy-label mono">{{ 'destroy.button' | translate }}</span>
-  </button>
 </div>
 
-<!-- Destroy confirmation overlays -->
-@if (destroyStep > 0) {
-  <div class="destroy-overlay" (click)="cancelDestroy()">
-    <div class="destroy-modal" [class.final]="destroyStep === 2" (click)="$event.stopPropagation()">
-
-      @if (destroyStep === 1) {
-        <p class="destroy-modal-tag mono">// {{ 'destroy.title_1' | translate }}</p>
-        <p class="destroy-modal-msg">{{ 'destroy.msg_1' | translate }}</p>
-        <div class="destroy-modal-actions">
-          <button class="btn-outline" (click)="cancelDestroy()">{{ 'destroy.cancel_1' | translate }}</button>
-          <button class="btn-danger" (click)="confirmDestroyStep1()">{{ 'destroy.confirm_1' | translate }}</button>
-        </div>
-      }
-
-      @if (destroyStep === 2) {
-        <div class="destroy-arrows" aria-hidden="true">
-          <span class="destroy-arrow top">▼</span>
-          <span class="destroy-arrow bottom">▲</span>
-          <span class="destroy-arrow left">▶</span>
-          <span class="destroy-arrow right">◀</span>
-        </div>
-        <p class="destroy-modal-tag mono">// {{ 'destroy.title_2' | translate }}</p>
-        <p class="destroy-modal-msg">{{ 'destroy.msg_2' | translate }}</p>
-        <div class="destroy-modal-actions">
-          <button class="btn-outline" (click)="cancelDestroy()">{{ 'destroy.cancel_2' | translate }}</button>
-          <button class="btn-danger" (click)="confirmDestroy()">{{ 'destroy.confirm_2' | translate }}</button>
-        </div>
-      }
-
-    </div>
-  </div>
-}
-
-@if (!gameOver) {
-  <!-- Projects section -->
-  <app-projects />
-  <app-hobbies />
-
-  <!-- Contact section -->
-  <app-contact />
-}
-
-<!-- Game over screen -->
-@if (gameOver) {
-  <div class="game-over-overlay">
-    <h1 class="game-over-title">{{ 'destroy.game_over' | translate }}</h1>
-    <p class="game-over-sub mono">{{ 'destroy.game_over_sub' | translate }}</p>
-    <button class="game-over-btn" (click)="restartUniverse()">
-      <span>⟳</span>
-      <span>{{ 'destroy.restart' | translate }}</span>
-    </button>
-  </div>
-}
+<app-projects />
+<app-hobbies />
+<app-contact />
